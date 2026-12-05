@@ -220,5 +220,7 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :streams, path: "streams", only: [:show]
+
   root 'landing#index'
 end
