@@ -103,7 +103,7 @@
       <div class="overflow-auto text-white text-shadow flex flex-col h-full" id="main-content">
         <%= yield %>
       </div>
-      <%= render 'shared/player' %>
+      <%= render 'shared/player' unless controller_path == 'streams' && action_name == 'show' %>
     </section>
     <!--   {{#if this.siteSettings.audioVisualizerOn}} -->
     <!--     <div class="flex-row flex bg-df-pink"> -->

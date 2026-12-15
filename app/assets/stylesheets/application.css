@@ -1401,3 +1401,55 @@ body::-webkit-scrollbar-thumb {
 .shake-text {
   animation: shake-text 0.3s infinite;
 }
+
+/* Stream room */
+.stream-room {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
+
+.stream-toolbar, .stream-feedback {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem 1rem;
+}
+.stream-feedback:has([role=status]:empty):has([data-retry][hidden]) { display: none; }
+.stream-toolbar { justify-content: space-between; }
+.stream-toolbar details { position: relative; z-index: 2; }
+.stream-toolbar summary { cursor: pointer; }
+.stream-view-options {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: max-content;
+  padding: .5rem;
+  background: #171724;
+  color: white;
+}
+.stream-view-options label:not([hidden]) { display: block; padding: .35rem; cursor: pointer; }
+
+.stream-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  isolation: isolate;
+  background: #12121a;
+}
+.stream-screen { position: absolute; inset: 0; }
+.stream-screen video { width: 100%; height: 100%; object-fit: contain; }
+.stream-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  margin-bottom: 4rem; /* Leave the native video controls reachable. */
+  padding-inline: .5rem;
+  background: rgb(0 0 0 / 48%);
+}
+.stream-room:is([data-view=pip], [data-view=popup]) .stream-chat { margin-bottom: 0; }

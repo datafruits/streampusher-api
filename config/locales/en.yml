@@ -21,6 +21,16 @@
 
 en:
   hello: "Hello world"
+  streams:
+    video_view: "Video view"
+    views:
+      behind: "Behind chat"
+      pip: "Picture-in-Picture"
+      popup: "Pop out"
+    playback_error: "The video could not play. Try again."
+    popup_error: "Allow pop-ups for this site to open the video window."
+    pip_error: "Picture-in-Picture could not open. Try again after the video loads."
+    retry: "Retry video"
   chat:
     title: "Chat"
     aria: "Visit the datafruits.fm chatroom"
