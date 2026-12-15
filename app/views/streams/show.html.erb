@@ -1,0 +1,32 @@
+<stream-video class="stream-room" data-url="<%= @stream.url %>"
+              data-playback-error="<%= t('streams.playback_error') %>"
+              data-popup-error="<%= t('streams.popup_error') %>"
+              data-pip-error="<%= t('streams.pip_error') %>">
+  <header class="stream-toolbar">
+    <h1 class="font-bold"><%= @stream.name %></h1>
+    <details>
+      <summary class="cool-button"><%= t('streams.video_view') %></summary>
+      <fieldset class="stream-view-options">
+        <legend class="sr-only"><%= t('streams.video_view') %></legend>
+        <% %w[behind pip popup].each do |mode| %>
+          <label <%= 'hidden' if mode == 'pip' %>>
+            <input type="radio" name="video-view" value="<%= mode %>" <%= 'checked' if mode == 'behind' %>>
+            <%= t("streams.views.#{mode}") %>
+          </label>
+        <% end %>
+      </fieldset>
+    </details>
+  </header>
+  <div class="stream-stage">
+    <div class="stream-screen">
+      <video controls playsinline aria-label="<%= @stream.name %>"></video>
+    </div>
+    <div class="stream-chat">
+      <%= render "chat/panel" %>
+    </div>
+  </div>
+  <div class="stream-feedback">
+    <span role="status"></span>
+    <button type="button" class="cool-button" hidden data-retry><%= t('streams.retry') %></button>
+  </div>
+</stream-video>
