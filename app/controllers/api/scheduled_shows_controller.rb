@@ -1,4 +1,6 @@
 class Api::ScheduledShowsController < ApplicationController
+  CALENDAR_CACHE = ActiveSupport::Cache::MemoryStore.new(size: 8.megabytes, expires_in: 15.seconds)
+
   def show
     scheduled_show = @current_radio.scheduled_shows.friendly.find(params[:id])
     if scheduled_show
@@ -32,7 +34,20 @@ class Api::ScheduledShowsController < ApplicationController
       @scheduled_shows = @current_radio.scheduled_shows.where("id in (?)", params[:id])
     end
 
-    @scheduled_shows = @scheduled_shows.with_calendar_associations
-    render json: Fast::ScheduledShowSerializer.new(@scheduled_shows).serializable_hash.to_json
+    render json: calendar_json
+  end
+
+  private
+
+  def calendar_json
+    return serialize_shows if current_user || params[:term] || params[:id]
+    return serialize_shows unless [params[:start], params[:end]].all? { |date| /\A\d{4}-\d{2}-\d{2}\z/ === date }
+
+    key = [@current_radio.id, Time.zone.name, params[:start], params[:end]]
+    CALENDAR_CACHE.fetch(key) { serialize_shows }
+  end
+
+  def serialize_shows
+    Fast::ScheduledShowSerializer.new(@scheduled_shows.with_calendar_associations).serializable_hash.to_json
   end
 end
