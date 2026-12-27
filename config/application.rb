@@ -54,6 +54,9 @@ module StreamPusher
     config.middleware.use ActionDispatch::Cookies
     config.middleware.use ActionDispatch::Session::CookieStore
 
+    config.middleware.use Rack::Deflater, include: ["application/json"],
+      if: ->(env, *) { %w[/api/scheduled_shows /api/scheduled_shows.json].include?(env["PATH_INFO"]) }
+
     config.middleware.insert_before 0, Rack::Cors do
       allow do
         origins '*'

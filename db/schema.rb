@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_06_03_003740) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_23_204000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -398,6 +398,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_06_03_003740) do
     t.string "soundcloud_link"
     t.index ["dj_id"], name: "index_scheduled_shows_on_dj_id"
     t.index ["playlist_id"], name: "index_scheduled_shows_on_playlist_id"
+    t.index ["radio_id", "start_at"], name: "index_scheduled_shows_on_radio_id_and_start_at"
     t.index ["radio_id"], name: "index_scheduled_shows_on_radio_id"
     t.index ["recurrant_original_id"], name: "index_scheduled_shows_on_recurrant_original_id"
     t.index ["slug", "id"], name: "index_scheduled_shows_on_slug_and_id", unique: true
@@ -549,6 +550,13 @@ ActiveRecord::Schema[7.0].define(version: 2026_06_03_003740) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.index ["user_id"], name: "index_social_identities_on_user_id"
+  end
+
+  create_table "streams", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "name", null: false
+    t.string "url", null: false
   end
 
   create_table "track_favorites", force: :cascade do |t|
